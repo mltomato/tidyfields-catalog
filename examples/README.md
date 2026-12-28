@@ -14,3 +14,7 @@ The script trims outer spaces, preserves case and counts every member of a repea
 Adding brand removes 55 rows from the review queue, but 42 groups still need evidence. Compare base type, lumen output and the manufacturer's variant ID before approving a match. A repeated key alone proves neither a duplicate nor a product defect. Results describe this snapshot only.
 
 [Read the methodology](https://tidyfields.com/research/lighting-data-quality?via=github) · [Request a sample matching review](https://tidyfields.com/sample?source=dev-github&service=distributor-product-data-enrichment)
+
+### Can technical specifications separate repeated models?
+
+Run `python examples/specs.py lighting-records.csv` with [the extract](https://tidyfields.com/lighting-records.csv). All 42 repeated brand/model groups remain shared (131 rows) after adding base, lumens and watts. No five-field key is incomplete. Preserve source IDs before merging.
