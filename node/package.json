@@ -1,0 +1,15 @@
+{
+  "name": "tidyfields-catalog",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "description": "Review product catalog rows without uploading data",
+  "files": [
+    "index.mjs"
+  ],
+  "homepage": "https://tidyfields.com/tools/product-import-repair",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  }
+}

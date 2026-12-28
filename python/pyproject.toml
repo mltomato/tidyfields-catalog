@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "tidyfields-catalog"
+version = "0.1.0"
+description = "Review catalog text rows and flag risky SKU, price and image fields"
+readme = "README.md"
+requires-python = ">=3.10"
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+[project.scripts]
+tidyfields-mcp = "tidyfields_catalog.server:main"
+[project.urls]
+Homepage = "https://tidyfields.com/tools/product-import-repair"
