@@ -1,29 +1,51 @@
-name: Stage npm 0.1.0 for owner review
-on: workflow_dispatch
+name: Verify and stage npm releases
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Submit a new version for npm owner review
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
-  stage:
+  verify:
     if: github.ref == 'refs/heads/main' && github.repository == 'mltomato/tidyfields-catalog'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
+      - run: python3 test.py
+      - working-directory: node
+        run: |
+          node -e "if(require('./package.json').name !== 'tidyfields-catalog') process.exit(1)"
+          npm pack --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund "$PWD"/tidyfields-catalog-*.tgz
+          cd "$RUNNER_TEMP/check"
+          node --input-type=module -e 'import { review } from "tidyfields-catalog"; if(review([["SKU"],["001"],["001"]]).issues.length!==2) process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-package
+          path: node/tidyfields-catalog-*.tgz
+          if-no-files-found: error
+  stage:
+    needs: verify
+    if: inputs.stage
+    permissions:
+      id-token: write
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-package
       - run: npm install --global npm@11.19.1 --ignore-scripts
-      - name: Verify immutable first release
-        run: |
-          set -eu
-          cd downloads/0.1.0
-          echo '8432de23269b9bacf56be5229b0764962d12b1b34c82a3bbe02b25ff55484299  tidyfields-catalog-0.1.0.tgz' | sha256sum -c -
-          test "$(curl -sS -o /dev/null -w '%{http_code}' https://registry.npmjs.org/tidyfields-catalog)" = 404
-      - name: Stage only, requiring npm owner approval
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
-        run: |
-          test -n "$NODE_AUTH_TOKEN" || { echo 'Missing NPM_STAGE_TOKEN'; exit 1; }
-          npm stage publish ./downloads/0.1.0/tidyfields-catalog-0.1.0.tgz --access public --ignore-scripts
+      - run: npm stage publish ./tidyfields-catalog-*.tgz --access public --ignore-scripts
