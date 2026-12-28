@@ -2,7 +2,17 @@
 
 Check a supplier spreadsheet before importing products into Shopify or WooCommerce. The Python and Node.js libraries take a matrix of strings and return a draft and a list of findings. An optional local MCP server exposes the Python implementation.
 
-[Try the browser tool](https://tidyfields.com/tools/product-import-repair) · [Get sample CSV layouts](https://tidyfields.com/template-market)
+[Live SDK example](https://tidyfields.com/developers?via=github) · [Try the browser tool](https://tidyfields.com/tools/product-import-repair?via=github) · [Get sample CSV layouts](https://tidyfields.com/template-market)
+
+## Install a published release
+
+| Runtime | Install or run |
+| --- | --- |
+| [Python](https://pypi.org/project/tidyfields-catalog/) | `python -m pip install tidyfields-catalog==0.1.1` |
+| [Node.js](https://www.npmjs.com/package/tidyfields-catalog) | `npm install tidyfields-catalog@0.1.0` |
+| [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mltomato%2Ftidyfields-catalog/versions/latest) | `uvx tidyfields-catalog@0.1.1` |
+
+For supplier files with conflicting identifiers, [request a reviewed sample](https://tidyfields.com/sample?source=dev-github&service=ecommerce-product-data-entry) or [ask for a written quote](https://tidyfields.com/contact?source=dev-github&service=ecommerce-product-data-entry). Keep customer files out of GitHub issues.
 
 ## Run from a checkout
 
