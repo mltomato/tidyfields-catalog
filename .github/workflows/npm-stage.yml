@@ -1,0 +1,29 @@
+name: Stage npm 0.1.0 for owner review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mltomato/tidyfields-catalog'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11.19.1 --ignore-scripts
+      - name: Verify immutable first release
+        run: |
+          set -eu
+          cd downloads/0.1.0
+          echo '8432de23269b9bacf56be5229b0764962d12b1b34c82a3bbe02b25ff55484299  tidyfields-catalog-0.1.0.tgz' | sha256sum -c -
+          test "$(curl -sS -o /dev/null -w '%{http_code}' https://registry.npmjs.org/tidyfields-catalog)" = 404
+      - name: Stage only, requiring npm owner approval
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN" || { echo 'Missing NPM_STAGE_TOKEN'; exit 1; }
+          npm stage publish ./downloads/0.1.0/tidyfields-catalog-0.1.0.tgz --access public --ignore-scripts
