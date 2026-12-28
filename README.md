@@ -26,3 +26,9 @@ Both records keep the identifier 001 and receive a duplicate warning. The first 
 - Run python test.py from the repository root with both runtimes installed to compare their outputs.
 
 IDs are case-sensitive. Verify continuation rows, currencies and units manually. Formula warnings do not sanitize spreadsheet exports. Never use private supplier data in public issues.
+
+## Downloads and license
+
+Get the wheel, source distribution and npm tarball from [GitHub Releases](https://github.com/mltomato/tidyfields-catalog/releases). To run the MCP server from the downloaded wheel, use `python -m pip install "./tidyfields_catalog-0.1.0-py3-none-any.whl[mcp]"` in your virtual environment.
+
+Released under the [MIT License](LICENSE).

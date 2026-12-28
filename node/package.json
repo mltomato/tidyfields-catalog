@@ -8,7 +8,9 @@
     "index.mjs"
   ],
   "homepage": "https://tidyfields.com/tools/product-import-repair",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {"type":"git","url":"git+https://github.com/mltomato/tidyfields-catalog.git","directory":"node"},
+  "keywords": ["shopify","woocommerce","sku","catalog","data-validation"],
   "engines": {
     "node": ">=18"
   }

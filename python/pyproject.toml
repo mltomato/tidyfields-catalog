@@ -6,6 +6,7 @@ name = "tidyfields-catalog"
 version = "0.1.0"
 description = "Review catalog text rows and flag risky SKU, price and image fields"
 readme = "README.md"
+license = {file="LICENSE"}
 requires-python = ">=3.10"
 [project.optional-dependencies]
 mcp = ["mcp>=1.12,<2"]
@@ -13,3 +14,4 @@ mcp = ["mcp>=1.12,<2"]
 tidyfields-mcp = "tidyfields_catalog.server:main"
 [project.urls]
 Homepage = "https://tidyfields.com/tools/product-import-repair"
+Repository = "https://github.com/mltomato/tidyfields-catalog"
