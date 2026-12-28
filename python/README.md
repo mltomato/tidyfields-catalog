@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.mltomato/tidyfields-catalog -->
+
 # TidyFields Catalog for Python
 
 Install from this folder with Python 3.10+ using `python -m pip install .`.
@@ -9,7 +11,7 @@ print(review([["SKU","Price"],["001"," 29.00 "],["001","$5"]]))
 
 ## Local MCP server
 
-Use Python 3.10+ in a virtual environment. Run `python -m pip install ".[mcp]"` in this directory. Use the absolute path to that environment's Python in your MCP client.
+Use Python 3.10+ in a virtual environment. Run `python -m pip install .` in this directory. Use the absolute path to that environment's Python in your MCP client.
 
 ```json
 {"mcpServers":{"tidyfields":{"command":"/absolute/path/to/venv/bin/python","args":["-m","tidyfields_catalog.server"]}}}

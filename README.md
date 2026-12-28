@@ -27,8 +27,12 @@ Both records keep the identifier 001 and receive a duplicate warning. The first 
 
 IDs are case-sensitive. Verify continuation rows, currencies and units manually. Formula warnings do not sanitize spreadsheet exports. Never use private supplier data in public issues.
 
+## MCP distribution
+
+Starting with Python 0.1.1 the server dependency is included. Run `python -m pip install ./python` and configure the client to start `tidyfields-catalog` over stdio. The Node library remains independent.
+
 ## Downloads and license
 
-Get the wheel, source distribution and npm tarball from [GitHub Releases](https://github.com/mltomato/tidyfields-catalog/releases). To run the MCP server from the downloaded wheel, use `python -m pip install "./tidyfields_catalog-0.1.0-py3-none-any.whl[mcp]"` in your virtual environment.
+Get the wheel, source distribution and npm tarball from [GitHub Releases](https://github.com/mltomato/tidyfields-catalog/releases). For the v0.1.0 wheel only, to run the MCP server, use `python -m pip install "./tidyfields_catalog-0.1.0-py3-none-any.whl[mcp]"` in your virtual environment.
 
 Released under the [MIT License](LICENSE).

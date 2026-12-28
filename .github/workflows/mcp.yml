@@ -1,0 +1,25 @@
+name: Publish MCP listing
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify PyPI ownership marker and publish via GitHub OIDC
+        run: |
+          set -eu
+          version=$(jq -r .version server.json)
+          name=$(jq -r .name server.json)
+          curl -fsSL "https://pypi.org/pypi/tidyfields-catalog/$version/json" | jq -e --arg marker "mcp-name: $name" '.info.description | contains($marker)'
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.47/mcp-publisher_linux_amd64.tar.gz -o publisher.tgz
+          echo "3c85748eb18d1cc31b12c306e50cecf5a5b61eb8e501e57732cea5f361648917  publisher.tgz" | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

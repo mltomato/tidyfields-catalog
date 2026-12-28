@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mltomato/tidyfields-catalog",
+  "description": "Check product SKUs, prices and image URLs and clean catalog rows locally.",
+  "repository": {
+    "url": "https://github.com/mltomato/tidyfields-catalog",
+    "source": "github",
+    "id": "1515684132"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tidyfields-catalog",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
