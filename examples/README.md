@@ -1,0 +1,16 @@
+# Can a model number identify a light bulb?
+
+Before joining a supplier price file to a product catalog, count how often a proposed key identifies multiple records. A single price can otherwise overwrite several variants.
+
+Run `python examples/lighting.py` from the repository root with Python 3.10+. The script downloads a public [eight-column extract](https://tidyfields.com/lighting-records.csv) from the [ENERGY STAR dataset](https://data.energystar.gov/d/msj5-kqfv). To work offline, pass a CSV path as the first argument. Columns must include brand_name and model_number. No data is uploaded.
+
+| Key | Distinct keys | Repeated keys | Rows requiring review |
+| --- | ---: | ---: | ---: |
+| Model number | 336 | 57 | 186 of 465 (40.0%) |
+| Brand and model number | 376 | 42 | 131 of 465 (28.2%) |
+
+The script trims outer spaces, preserves case and counts every member of a repeated group. Rows missing a key component are reported separately. The example has no incomplete keys. Its extract SHA256 is `7b5a6be2e54c46a7fa2adc113ec833d722366ab4428a214d559d39c909fac6c6`. The original upstream file has a separate checksum.
+
+Adding brand removes 55 rows from the review queue, but 42 groups still need evidence. Compare base type, lumen output and the manufacturer's variant ID before approving a match. A repeated key alone proves neither a duplicate nor a product defect. Results describe this snapshot only.
+
+[Read the methodology](https://tidyfields.com/research/lighting-data-quality?via=github) · [Request a sample matching review](https://tidyfields.com/sample?source=dev-github&service=distributor-product-data-enrichment)

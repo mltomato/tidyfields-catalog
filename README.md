@@ -4,6 +4,10 @@ Check a supplier spreadsheet before importing products into Shopify or WooCommer
 
 [Live SDK example](https://tidyfields.com/developers?via=github) · [Try the browser tool](https://tidyfields.com/tools/product-import-repair?via=github) · [Get sample CSV layouts](https://tidyfields.com/template-market)
 
+## Example · Matching supplier prices to 465 lighting records
+
+Model number alone leaves 186 rows with ambiguous matches. Adding brand reduces that to 131. [Reproduce the analysis with Python](examples/README.md) before choosing an import key.
+
 ## Install a published release
 
 | Runtime | Install or run |
