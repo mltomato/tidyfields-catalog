@@ -18,3 +18,15 @@ Adding brand removes 55 rows from the review queue, but 42 groups still need evi
 ### Can technical specifications separate repeated models?
 
 Run `python examples/specs.py lighting-records.csv` with [the extract](https://tidyfields.com/lighting-records.csv). All 42 repeated brand/model groups remain shared (131 rows) after adding base, lumens and watts. No five-field key is incomplete. Preserve source IDs before merging.
+
+### What should a human check after matching SKUs?
+
+The following exercises use synthetic rows. Download the CSV from each worked example and compare your import rules with these expected outcomes. The SDK does not infer these industry-specific rules.
+
+| Example | Check before publishing | Expected decision |
+| --- | --- | --- |
+| [Furniture dimensions](https://tidyfields.com/industries/furniture?via=github#buyer-example) | Does one SKU identify both the assembled product and its cartons? | Use 60 inches for the desk width. Preserve both carton records separately. |
+| [Fixture efficacy](https://tidyfields.com/industries/lighting?via=github#buyer-example) | Do the lumens describe delivered output or only the LED source? | Calculate 90 lm/W for FL-40. Leave FL-41 pending. |
+| [Tile coverage](https://tidyfields.com/industries/building-materials?via=github#buyer-example) | Are price and coverage expressed per box? | For 242 square feet, round up to 16 boxes of TL-16 or 21 of TL-12. |
+
+Preserve the raw fields alongside derived values so another reviewer can reproduce the decision.
